@@ -1,0 +1,12 @@
+# AI Service Dependencies - Simplified
+Flask==2.3.3
+Flask-CORS==4.0.0
+gunicorn==21.2.0
+
+# Image processing (latest compatible versions)
+Pillow>=10.0.0
+numpy>=1.24.0
+requests>=2.31.0
+
+# Logging and utilities
+python-dotenv>=1.0.0

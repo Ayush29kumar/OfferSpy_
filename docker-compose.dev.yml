@@ -1,0 +1,36 @@
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: offerspy-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: offerspy
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - offerspy-network
+
+  # Redis (for caching)
+  redis:
+    image: redis:7-alpine
+    container_name: offerspy-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - offerspy-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  offerspy-network:
+    driver: bridge

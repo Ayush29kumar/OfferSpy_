@@ -1,0 +1,25 @@
+{
+  "name": "offerspy",
+  "version": "1.0.0",
+  "description": "AI-powered crowdsourced retail offer verification platform",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "dev": "bash start-dev.sh",
+    "prod": "bash start-prod.sh",
+    "test": "bash scripts/test.sh",
+    "deploy": "bash scripts/deploy.sh",
+    "backup": "node scripts/backup-db.js",
+    "seed": "node scripts/seed-data.js",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": ["ai", "crowdsourcing", "retail", "offers", "verification"],
+  "author": "Ayush Kumar Mahato",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "nodemon": "^3.0.1"
+  }
+}
